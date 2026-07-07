@@ -1,0 +1,9 @@
+name: checks
+on: { workflow_dispatch, push }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: nixbuild/nix-quick-install-action@v35
+      - run: nix build
