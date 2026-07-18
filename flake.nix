@@ -7,5 +7,11 @@
       packages = forPkgs (_: pkgs: {
         default = pkgs.callPackage ./package.nix { };
       });
+      devShells = forPkgs (system: pkgs: {
+        default = pkgs.mkShell {
+          packages = [ pkgs.rustfmt ];
+          inputsFrom = [ self.packages.${system}.default ];
+        };
+      });
     };
 }
